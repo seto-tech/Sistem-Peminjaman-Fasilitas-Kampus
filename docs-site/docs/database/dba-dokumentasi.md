@@ -1,3 +1,8 @@
+---
+sidebar_position: 1
+title: Dokumentasi Database (DBA)
+---
+
 ## DOKUMENTASI DBA
 
 Nama: Hana Nur Nafisa
