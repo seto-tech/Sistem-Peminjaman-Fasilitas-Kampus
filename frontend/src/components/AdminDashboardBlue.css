@@ -1,0 +1,462 @@
+/* Layout Utama ala AdminLTE */
+.adminlte-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: #0b132b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #cfd8dc;
+}
+
+/* Sidebar Kiri */
+.adminlte-sidebar {
+  width: 260px;
+  background-color: #0d1b2a;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-brand {
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #080f1a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.brand-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 1rem 0.75rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sidebar-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.sidebar-menu li.active a,
+.sidebar-menu li a:hover {
+  background-color: #4f46e5;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* Konten Utama di Kanan */
+.adminlte-main {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  background-color: #050b14;
+}
+
+/* Navbar Atas */
+.adminlte-navbar {
+  height: 60px;
+  background-color: #0d1b2a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.logout-btn-lte {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.logout-btn-lte:hover {
+  background-color: #dc2626;
+}
+
+/* Area Konten */
+.adminlte-content {
+  padding: 1.5rem;
+}
+
+.content-header {
+  margin-bottom: 1.5rem;
+}
+
+.content-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.25rem 0;
+}
+
+.breadcrumb {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Small Boxes / Widget Statistik */
+.small-box-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.small-box {
+  border-radius: 12px;
+  padding: 1.25rem;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.small-box.bg-info { background: linear-gradient(135deg, #0284c7, #0369a1); }
+.small-box.bg-success { background: linear-gradient(135deg, #059669, #047857); }
+.small-box.bg-warning { background: linear-gradient(135deg, #d97706, #b45309); }
+
+.small-box h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem 0;
+}
+
+.small-box p {
+  font-size: 0.85rem;
+  margin: 0;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* Card Display Barang */
+.card-lte {
+  background-color: #0d1b2a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-header-lte {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card-title-lte {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.card-tools {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input-lte {
+  background-color: #050b14;
+  border: 1px solid #1e293b;
+  color: #ffffff;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.input-lte:focus {
+  border-color: #4f46e5;
+}
+
+/* Grid Barang */
+.barang-grid-lte {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.barang-item-card {
+  background-color: #1b263b;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s;
+}
+
+.barang-item-card:hover {
+  transform: translateY(-3px);
+}
+
+.barang-img-box {
+  width: 100%;
+  height: 140px;
+  position: relative;
+  background-color: #0d1b2a;
+}
+
+.barang-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge-status {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.badge-status.tersedia { background-color: #10b981; color: #fff; }
+.badge-status.dipinjam { background-color: #ef4444; color: #fff; }
+
+.barang-desc-box {
+  padding: 1rem;
+}
+
+.barang-desc-box h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.35rem 0;
+}
+
+.barang-desc-box p {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0 0 0.85rem 0;
+  line-height: 1.4;
+}
+
+.btn-detail {
+  width: 100%;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-detail:hover {
+  background-color: #4338ca;
+}
+
+/* Tabel Reservasi */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.lte-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.lte-table th {
+  background-color: #050b14;
+  color: #94a3b8;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid #1e293b;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.lte-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+}
+
+.lte-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.font-bold {
+  font-weight: 700;
+  color: #60a5fa;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-pill.pending { background-color: rgba(217, 119, 6, 0.2); color: #fbbf24; border: 1px solid rgba(217, 119, 6, 0.4); }
+.status-pill.approved { background-color: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.status-pill.rejected { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+.btn-approve {
+  background-color: #10b981;
+  color: #ffffff;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reject {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================================
+   PENGATURAN RESPONSIF UNTUK MOBILE & TABLET
+   ========================================= */
+@media screen and (max-width: 768px) {
+  .adminlte-wrapper {
+    flex-direction: column;
+  }
+
+  .adminlte-sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+    box-shadow: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .sidebar-brand {
+    padding: 0.8rem 1rem;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .sidebar-menu li a {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+
+  .adminlte-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .adminlte-navbar {
+    padding: 0 1rem;
+    height: 55px;
+  }
+
+  .adminlte-content {
+    padding: 1rem;
+  }
+
+  .small-box-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .barang-grid-lte {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .card-header-lte {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .card-tools {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .input-lte {
+    width: 100%;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .lte-table {
+    min-width: 600px;
+  }
+}
