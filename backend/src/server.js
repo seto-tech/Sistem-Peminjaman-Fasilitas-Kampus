@@ -12,7 +12,7 @@ if (process.env.VERCEL !== '1') {
       console.log('Koneksi PostgreSQL berhasil.');
 
       app.listen(PORT, () => {
-        console.log(Backend berjalan di http://localhost:${PORT});
+        console.log('Backend berjalan di http://localhost:${PORT}');
       });
     } catch (error) {
       console.error('Gagal memulai server:', error.message);
