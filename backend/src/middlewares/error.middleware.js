@@ -31,10 +31,13 @@ function errorHandler(err, req, res, next) {
     message = 'Format JSON tidak valid.';
   }
 
+  if (status >= 500) {
+    message = 'Terjadi kesalahan pada server.';
+  }
+
   res.status(status).json({
     success: false,
-    message: message,
-    code: err.code || null
+    message: message
   });
 }
 
