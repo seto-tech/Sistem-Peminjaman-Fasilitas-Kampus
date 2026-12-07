@@ -1,8 +1,7 @@
-
 function notFound(req, res, next) {
   res.status(404).json({
     success: false,
-    message: `Endpoint ${req.method} ${req.originalUrl} tidak ditemukan.`
+    message: Endpoint ${req.method} ${req.originalUrl} tidak ditemukan.
   });
 }
 
@@ -36,14 +35,10 @@ function errorHandler(err, req, res, next) {
     message = 'Format JSON tidak valid.';
   }
 
-  // Jangan tampilkan detail error internal kepada pengguna
-  if (status >= 500) {
-    message = 'Terjadi kesalahan pada server.';
-  }
-
   res.status(status).json({
     success: false,
-    message
+    message,
+    code: err.code || null
   });
 }
 
