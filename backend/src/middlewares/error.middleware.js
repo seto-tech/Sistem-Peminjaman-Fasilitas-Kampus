@@ -1,7 +1,7 @@
 function notFound(req, res, next) {
   res.status(404).json({
     success: false,
-    message: Endpoint ${req.method} ${req.originalUrl} tidak ditemukan.
+    message: 'Endpoint ' + req.method + ' ' + req.originalUrl + ' tidak ditemukan.'
   });
 }
 
@@ -11,10 +11,8 @@ function errorHandler(err, req, res, next) {
   let status = err.statusCode || err.status || 500;
   let message = err.message || 'Terjadi kesalahan pada server.';
 
-  // Menangani error dari Multer
   if (err.name === 'MulterError') {
     status = 400;
-
     if (err.code === 'LIMIT_FILE_SIZE') {
       message = 'Ukuran file terlalu besar. Maksimal 2 MB.';
     } else if (err.code === 'LIMIT_UNEXPECTED_FILE') {
@@ -24,12 +22,10 @@ function errorHandler(err, req, res, next) {
     }
   }
 
-  // Menangani format file yang tidak didukung
   if (message === 'Format gambar harus JPG, PNG, atau WEBP.') {
     status = 400;
   }
 
-  // Menangani JSON yang tidak valid
   if (err instanceof SyntaxError && err.status === 400) {
     status = 400;
     message = 'Format JSON tidak valid.';
@@ -37,7 +33,7 @@ function errorHandler(err, req, res, next) {
 
   res.status(status).json({
     success: false,
-    message,
+    message: message,
     code: err.code || null
   });
 }
