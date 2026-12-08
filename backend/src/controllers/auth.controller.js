@@ -6,4 +6,11 @@ const login = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Login berhasil.', data: result });
 });
 
-module.exports = { login };
+const me = asyncHandler(async (req, res) => {
+  res.json({
+    success: true,
+    data: req.admin || req.user || null
+  });
+});
+
+module.exports = { login, me };
