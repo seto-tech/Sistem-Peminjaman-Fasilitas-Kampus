@@ -4,7 +4,7 @@ module.exports = function (app) {
   app.use(
     ['/api', '/uploads'],
     createProxyMiddleware({
-      target: 'http://localhost:5000',
+      target: '[https://api-fasilitas-kampus.vercel.app](https://api-fasilitas-kampus.vercel.app)',
       changeOrigin: true,
     })
   );

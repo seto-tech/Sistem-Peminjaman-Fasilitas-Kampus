@@ -22,7 +22,7 @@
     "backend": "npm --prefix backend run dev",
     "backend:start": "npm --prefix backend start"
   },
-  "proxy": "http://localhost:5000",
+  
   "eslintConfig": {
     "extends": [
       "react-app",
