@@ -36,7 +36,9 @@ async function deleteFacility(id) {
 // Konversi buffer gambar menjadi Base64 Data URL agar tersimpan permanen di database
 function toDataUrl(file) {
   const base64 = file.buffer.toString('base64');
-  return data:${file.mimetype};base64,${base64};
+  function toDataUrl(file) {
+  const base64 = file.buffer.toString('base64');
+  return 'data:' + file.mimetype + ';base64,' + base64;
 }
 
 // Menambahkan foto fasilitas
