@@ -1,11 +1,5 @@
-
-const fs = require('fs');
-const path = require('path');
-
 const facilityModel = require('../models/facility.model');
 const HttpError = require('../utils/http-error');
-
-const uploadDir = path.join(__dirname, '../../uploads/facilities');
 
 async function getFacilities(filters) {
   return facilityModel.findAll(filters);
@@ -39,9 +33,10 @@ async function deleteFacility(id) {
   }
 }
 
-// Membuat URL foto
-function getImageUrl(filename) {
-  return `/uploads/facilities/${filename}`;
+// Konversi buffer gambar menjadi Base64 Data URL agar tersimpan permanen di database
+function toDataUrl(file) {
+  const base64 = file.buffer.toString('base64');
+  return data:${file.mimetype};base64,${base64};
 }
 
 // Menambahkan foto fasilitas
@@ -52,7 +47,7 @@ async function addFacilityImage(facilityId, file, isPrimary = false) {
     throw new HttpError(404, 'Fasilitas tidak ditemukan.');
   }
 
-  const imageUrl = getImageUrl(file.filename);
+  const imageUrl = toDataUrl(file);
 
   return facilityModel.addImage(
     facilityId,
@@ -69,29 +64,13 @@ async function replaceFacilityImage(facilityId, imageId, file) {
     throw new HttpError(404, 'Foto fasilitas tidak ditemukan.');
   }
 
-  const newImageUrl = getImageUrl(file.filename);
+  const newImageUrl = toDataUrl(file);
 
-  const updated = await facilityModel.replaceImage(
+  return facilityModel.replaceImage(
     facilityId,
     imageId,
     newImageUrl
   );
-
-  // Hapus file lama jika tidak digunakan fasilitas lain
-  if (oldImage.image_url !== newImageUrl) {
-    const remaining = await facilityModel.countImageUrl(oldImage.image_url);
-
-    if (remaining === 0) {
-      const oldFilename = path.basename(oldImage.image_url);
-      const oldPath = path.join(uploadDir, oldFilename);
-
-      if (fs.existsSync(oldPath)) {
-        fs.unlinkSync(oldPath);
-      }
-    }
-  }
-
-  return updated;
 }
 
 // Menghapus foto fasilitas
@@ -102,21 +81,7 @@ async function deleteFacilityImage(facilityId, imageId) {
     throw new HttpError(404, 'Foto fasilitas tidak ditemukan.');
   }
 
-  const deleted = await facilityModel.deleteImage(facilityId, imageId);
-
-  // Hapus file fisik jika tidak lagi digunakan
-  const remaining = await facilityModel.countImageUrl(oldImage.image_url);
-
-  if (remaining === 0) {
-    const oldFilename = path.basename(oldImage.image_url);
-    const oldPath = path.join(uploadDir, oldFilename);
-
-    if (fs.existsSync(oldPath)) {
-      fs.unlinkSync(oldPath);
-    }
-  }
-
-  return deleted;
+  return facilityModel.deleteImage(facilityId, imageId);
 }
 
 module.exports = {
