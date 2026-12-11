@@ -1,47 +1,45 @@
 ---
 sidebar_position: 1
+title: Pengenalan Sistem NUMKAI
 ---
 
-# Tutorial Intro
+# NUMKAI (Numpang Pakai)
+*Sistem Informasi Peminjaman Fasilitas Kampus STMIK Bina Patria*
 
-Let's discover **Docusaurus in less than 5 minutes**.
+*NUMKAI* adalah aplikasi berbasis web yang dirancang untuk mempermudah civitas akademika *STMIK Bina Patria* dalam mengelola peminjaman sarana dan prasarana kampus secara digital, transparan, dan real-time.
 
-## Getting Started
+---
 
-Get started by **creating a new site**.
+## Fitur Utama
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+### 1. Portal Mahasiswa / Peminjam
+* *Katalog Fasilitas:* Melihat daftar ruang, peralatan, dan sarana kampus beserta foto, kapasitas, dan status ketersediaannya.
+* *Cek Jadwal Aktif:* Memeriksa jadwal peminjaman yang sedang berlangsung agar tidak terjadi bentrok waktu.
+* *Pengajuan Multi-Fasilitas:* Mengajukan peminjaman satu atau beberapa fasilitas sekaligus dalam satu keranjang pengajuan tanpa perlu membuat akun.
+* *Pelacakan Status:* Memantau status persetujuan pengajuan (Menunggu, Disetujui, atau Ditolak) serta membatalkan pengajuan yang masih berstatus Menunggu.
 
-### What you'll need
+### 2. Dashboard Administrator
+* *Manajemen Master Fasilitas:* Menambah, mengubah, menghapus, serta mengatur foto dan status ketersediaan fasilitas.
+* *Verifikasi Pengajuan:* Menyetujui atau menolak permohonan peminjaman masuk disertai catatan admin.
+* *Rekapitulasi & Laporan:* Memantau ringkasan statistik peminjaman pada dashboard admin.
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+---
 
-## Generate a new site
+## Arsitektur Sistem
 
-Generate a new Docusaurus site using the **classic template**.
+| Komponen | Teknologi | URL Deployment |
+| :--- | :--- | :--- |
+| *Frontend* | React (react-router-dom) | https://numkai-fasilitas-kampus.vercel.app |
+| *Backend REST API* | Node.js, Express, JWT Auth, Multer | https://api-fasilitas-kampus.vercel.app |
+| *Database* | PostgreSQL (Neon Serverless) | Cloud Relational Database |
+| *Dokumentasi* | Docusaurus v3 | https://sistem-peminjaman-fasilitas-kampus.vercel.app |
 
-The classic template will automatically be added to your project after you run the command:
+---
 
-```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+## Struktur Dokumentasi
+Gunakan menu navigasi di sebelah kiri untuk menelusuri dokumentasi teknis proyek:
+* *backend:* Spesifikasi endpoint REST API dan laporan progres pengembangan backend.
+* *database:* Skema relasional tabel dan struktur basis data PostgreSQL.
+* *devops:* Alur kerja Git, konfigurasi deployment, dan lingkungan server.
+* *frontend:* Panduan antarmuka pengguna (UI/UX) dan Manual Book penggunaan aplikasi.
+* *uiux:* Laporan perancangan antarmuka pengguna (UI) dan pengalaman pengguna (UX).
